@@ -48,13 +48,6 @@ def marketplace_items(request):
 def lost_found_items(request):
     return product_list(request, category='lost_found')
 
-@login_required
-def housing_items(request):
-    return product_list(request, category='housing')
-
-@login_required
-def food_items(request):
-    return product_list(request, category='food')
 
 @login_required
 def add_item(request, category='marketplace'):

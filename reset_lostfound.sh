@@ -1,4 +1,4 @@
-#!/bin/bash
+source venv/bin/activate#!/bin/bash
 echo "🔄 Resetting Lost & Found app..."
 
 # 1. Delete database

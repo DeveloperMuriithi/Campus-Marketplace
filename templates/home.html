@@ -39,8 +39,6 @@
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Buy & sell with trusted campus members</li>
                             <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Report lost items to campus community</li>
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Find verified housing near campus</li>
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Access student-only restaurant deals</li>
                             <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Secure campus-only environment</li>
                         </ul>
                     </div>
@@ -95,24 +93,6 @@
             </div>
         </div>
     </div>
-    <div class="col-md-3 mb-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <i class="bi bi-house display-4 text-muted mb-3"></i>
-                <h5 class="card-title">Campus Housing</h5>
-                <p class="card-text small">Find verified apartments, rooms, and hostels near campus.</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <i class="bi bi-egg-fried display-4 text-muted mb-3"></i>
-                <h5 class="card-title">Campus Food</h5>
-                <p class="card-text small">Discover restaurants with student discounts and campus delivery.</p>
-            </div>
-        </div>
-    </div>
 </div>
 
 {% else %}
@@ -135,18 +115,6 @@
                         <a href="{% url 'lostfound:home' %}" class="btn btn-warning btn-lg w-100">
                             <i class="bi bi-search h1 d-block mb-2"></i>
                             Lost & Found
-                        </a>
-                    </div>
-                    <div class="col-md-3 text-center mb-3">
-                        <a href="{% url 'housing:home' %}" class="btn btn-success btn-lg w-100">
-                            <i class="bi bi-house h1 d-block mb-2"></i>
-                            Housing
-                        </a>
-                    </div>
-                    <div class="col-md-3 text-center mb-3">
-                        <a href="{% url 'food:home' %}" class="btn btn-danger btn-lg w-100">
-                            <i class="bi bi-egg-fried h1 d-block mb-2"></i>
-                            Food
                         </a>
                     </div>
                 </div>
@@ -217,14 +185,6 @@
                     <a href="{% url 'lostfound:my_items' %}" class="list-group-item list-group-item-action">
                         <i class="bi bi-megaphone me-2"></i> My Reports
                         <span class="badge bg-warning float-end">0</span>
-                    </a>
-                    <a href="{% url 'housing:my_listings' %}" class="list-group-item list-group-item-action">
-                        <i class="bi bi-house-door me-2"></i> My Properties
-                        <span class="badge bg-success float-end">0</span>
-                    </a>
-                    <a href="{% url 'food:my_restaurants' %}" class="list-group-item list-group-item-action">
-                        <i class="bi bi-shop me-2"></i> My Restaurants
-                        <span class="badge bg-danger float-end">0</span>
                     </a>
                 </div>
             </div>

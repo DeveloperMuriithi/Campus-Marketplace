@@ -52,8 +52,6 @@ INSTALLED_APPS = [
     # Local apps
     'marketplace',
     'lostfound',
-    'housing',
-    'food',
     'mpesa',
     
     'allauth',

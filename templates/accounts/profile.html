@@ -183,12 +183,6 @@
                     <a href="{% url 'admin:lostfound_lostfounditem_changelist' %}" class="list-group-item list-group-item-action" target="_blank">
                         <i class="bi bi-search me-2"></i> Manage Lost & Found
                     </a>
-                    <a href="{% url 'admin:housing_property_changelist' %}" class="list-group-item list-group-item-action" target="_blank">
-                        <i class="bi bi-house me-2"></i> Manage Properties
-                    </a>
-                    <a href="{% url 'admin:food_restaurant_changelist' %}" class="list-group-item list-group-item-action" target="_blank">
-                        <i class="bi bi-egg-fried me-2"></i> Manage Restaurants
-                    </a>
                     <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#banUserModal">
                         <i class="bi bi-ban me-2"></i> Ban User
                     </a>
@@ -214,14 +208,6 @@
                     <div class="list-group-item d-flex justify-content-between align-items-center">
                         <span><i class="bi bi-search text-warning me-2"></i> Reports Made</span>
                         <span class="badge bg-warning rounded-pill">{{ lostfounditem_count }}</span>
-                    </div>
-                    <div class="list-group-item d-flex justify-content-between align-items-center">
-                        <span><i class="bi bi-house text-success me-2"></i> Properties Listed</span>
-                        <span class="badge bg-success rounded-pill">{{ property_count }}</span>
-                    </div>
-                    <div class="list-group-item d-flex justify-content-between align-items-center">
-                        <span><i class="bi bi-egg-fried text-danger me-2"></i> Restaurants Listed</span>
-                        <span class="badge bg-danger rounded-pill">{{ restaurant_count }}</span>
                     </div>
                 </div>
             </div>

@@ -16,8 +16,6 @@ urlpatterns = [
     path('accounts/', include('accounts.urls', namespace='accounts')),
     path('marketplace/', include('marketplace.urls', namespace='marketplace')),
     path('lostfound/', include('lostfound.urls', namespace='lostfound')),
-    path('housing/', include('housing.urls', namespace='housing')),
-    path('food/', include('food.urls', namespace='food')),
     path('mpesa/', include('mpesa.urls')),
     path('accounts/', include('allauth.urls')),
     #path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),

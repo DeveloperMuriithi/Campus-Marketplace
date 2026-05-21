@@ -29,17 +29,13 @@ def admin_dashboard(request):
         'sold_products': Product.objects.filter(is_sold=True).count(),
         'total_lost_items': LostFoundItem.objects.filter(status='lost').count(),
         'total_found_items': LostFoundItem.objects.filter(status='found').count(),
-        'total_properties': Property.objects.count(),
-        'available_properties': Property.objects.filter(is_available=True).count(),
-        'total_restaurants': Restaurant.objects.count(),
-        'verified_restaurants': Restaurant.objects.filter(is_verified=True).count(),
     }
     
     # Recent activities
     recent_users = CustomUser.objects.order_by('-date_joined')[:5]
     recent_products = Product.objects.order_by('-created_at')[:5]
     recent_reports = LostFoundItem.objects.order_by('-created_at')[:5]
-    
+
     context = {
         'stats': stats,
         'recent_users': recent_users,
@@ -153,13 +149,9 @@ def profile_view(request):
     # Get counts for the profile page
     from marketplace.models import Product
     from lostfound.models import LostFoundItem
-    from housing.models import Property
-    from food.models import Restaurant
     
     product_count = Product.objects.filter(seller=request.user).count()
     lostfounditem_count = LostFoundItem.objects.filter(user=request.user).count()
-    property_count = Property.objects.filter(owner=request.user).count()
-    restaurant_count = Restaurant.objects.filter(created_by=request.user).count()
     
     if request.method == 'POST':
         form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user)
@@ -174,8 +166,6 @@ def profile_view(request):
         'form': form,
         'product_count': product_count,
         'lostfounditem_count': lostfounditem_count,
-        'property_count': property_count,
-        'restaurant_count': restaurant_count,
         'title': 'My Profile'
     })
 
@@ -189,29 +179,21 @@ def dashboard_view(request):
     # Get counts for dashboard
     from marketplace.models import Product
     from lostfound.models import LostFoundItem
-    from housing.models import HousingListing
-    from food.models import FoodVendor
     
     try:
         product_count = Product.objects.filter(seller=user).count()
         lostfounditem_count = LostFoundItem.objects.filter(user=user).count()
-        property_count = Property.objects.filter(owner=user).count()
-        restaurant_count = Restaurant.objects.filter(created_by=user).count()
-        
-        print(f"Counts: products={product_count}, lost={lostfounditem_count}, properties={property_count}, restaurants={restaurant_count}")
+
+        print(f"Counts: products={product_count}, lost={lostfounditem_count}")
     except Exception as e:
         print(f"Error fetching counts: {e}")
         product_count = 0
         lostfounditem_count = 0
-        property_count = 0
-        restaurant_count = 0
     
     context = {
         'user': user,
         'product_count': product_count,
         'lostfounditem_count': lostfounditem_count,
-        'property_count': property_count,
-        'restaurant_count': restaurant_count,
         'title': 'Dashboard'
     }
     

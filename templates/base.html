@@ -146,16 +146,6 @@
                 <i class="bi bi-search"></i> Lost & Found
               </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'housing:home' %}">
-                <i class="bi bi-house"></i> Housing
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'food:home' %}">
-                <i class="bi bi-egg-fried"></i> Food
-              </a>
-            </li>
           </ul>
           <ul class="navbar-nav">
             <li class="nav-item dropdown">
@@ -189,22 +179,6 @@
                     href="{% url 'marketplace:my_products' %}"
                   >
                     <i class="bi bi-bag"></i> My Products
-                  </a>
-                </li>
-                <li>
-                  <a
-                    class="dropdown-item"
-                    href="{% url 'housing:my_listings' %}"
-                  >
-                    <i class="bi bi-house-door"></i> My Properties
-                  </a>
-                </li>
-                <li>
-                  <a
-                    class="dropdown-item"
-                    href="{% url 'food:my_restaurants' %}"
-                  >
-                    <i class="bi bi-shop-window"></i> My Restaurants
                   </a>
                 </li>
                 <li><hr class="dropdown-divider" /></li>
@@ -284,14 +258,6 @@
                 <a href="{% url 'lostfound:home' %}" class="text-white"
                   >Lost & Found</a
                 >
-              </li>
-              <li>
-                <a href="{% url 'housing:home' %}" class="text-white"
-                  >Housing</a
-                >
-              </li>
-              <li>
-                <a href="{% url 'food:home' %}" class="text-white">Food</a>
               </li>
             </ul>
           </div>
